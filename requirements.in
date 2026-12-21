@@ -17,3 +17,4 @@ piper-tts          # reference voice (piperTTS.py)
 onnxruntime        # runs the Piper voice with our own session options (piperTTS.py), and faster-whisper's Silero VAD
 eng-to-ipa         # reference IPA from the CMU Pronouncing Dictionary (RuleBasedModels.py)
 setuptools         # not imported: builds eng-to-ipa, which has no wheel (scripts/pip_install_locked.sh)
+filelock>=4.3.0    # not imported: huggingface-hub pulls it in; 4.2.9 has 30 CVEs fixed in 4.3.0 (pip-audit, 21/12/2026)
