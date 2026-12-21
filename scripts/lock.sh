@@ -36,7 +36,8 @@ compile() {  # compile <input> <output> [extra uv args...]
     uv pip compile "$input" -o "$output" --quiet \
         --generate-hashes --python-version 3.12 --python-platform x86_64-manylinux_2_39 \
         --emit-index-annotation \
-        --exclude-newer "$cutoff" "$@"
+        --exclude-newer "$cutoff" \
+        --exclude-newer-package filelock=2026-11-23T00:00:00Z "$@"
 }
 
 lock_all() {
